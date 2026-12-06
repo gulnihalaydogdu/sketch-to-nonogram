@@ -4,6 +4,27 @@ Turns a photo into a nonogram puzzle that is guaranteed to have exactly one
 solution, reachable without guessing. Solve it and the photo comes back in
 colour. Everything runs in the browser; the photo is never uploaded.
 
+**[Play it here](https://gulnihalaydogdu.github.io/sketch-to-nonogram/)**. No
+photo handy? Press "Warm up with a 10×10 cat".
+
+<p>
+  <img src="docs/playing.png" width="49%" alt="A puzzle in progress: finished clues are struck through, a red cell marks a wrong move and a blue cell a hint">
+  <img src="docs/solved.png" width="49%" alt="The same puzzle solved, every cell turned back into its photo colour">
+</p>
+
+## Why this is harder than it looks
+
+Shrinking a photo to black and white cells is the easy part. The catch is
+that most pictures make bad puzzles: in a sample of random 10 × 10 pictures
+with 30% of cells filled, **96% had clues that fit more than one picture**,
+so a player could finish "correctly" and still not get the photo. Others
+have one answer but can only be finished by guessing.
+
+So every photo goes through a solver before it is shown. If logic alone
+cannot finish it, the app changes the few cells the photo was least sure
+about until it can, usually none or a handful out of hundreds. Every puzzle
+you get has exactly one answer, and you can always reason your way to it.
+
 ## How to play
 
 1. Drop in a photo and pick a size: 15, 20, 25 or 30 cells square.
@@ -54,11 +75,10 @@ rounds of row and column reasoning it needs, relative to its size.
   sweeps just for being bigger (median 3 at 10 x 10, 11 at 30 x 30), so the
   label uses sweeps divided by the side length.
 
-Why the check matters: in a sample of random 10 x 10 pictures with 30% of
-cells filled, 96% had clues that fit more than one picture. A night-time
-selfie at 25 x 25 came out fair with no changes, and at 30 x 30 with 2.
-Very sparse, noisy pictures at 15 x 15 and up are the weak spot: the fixer
-gives up after changing 15% of the cells, and the app asks for a smaller size.
+On real photos the fixer rarely has much to do: a night-time selfie at
+25 x 25 came out fair with no changes, and at 30 x 30 with 2. Very sparse,
+noisy pictures at 15 x 15 and up are the weak spot: the fixer gives up after
+changing 15% of the cells, and the app asks for a smaller size.
 
 The "Behind the scenes" part of the page lets you draw a picture and watch
 the fairness check, and try the line solver on a single row.
@@ -67,11 +87,14 @@ Planned next: saving progress, sharing a puzzle by link.
 
 ## Running it
 
-Needs Node.js 23.6 or newer (tests run TypeScript files directly).
+Built with React 19, TypeScript and Vite, with no runtime dependencies beyond
+React and a handwriting font. Needs Node.js 23.6 or newer (tests run
+TypeScript files directly with Node's built-in test runner).
 
 ```sh
 npm install
 npm run dev     # open the app
 npm test        # solver tests, including a brute-force cross-check
 npm run build   # type-check and build for production
+npm run deploy  # test, build and publish to GitHub Pages
 ```
