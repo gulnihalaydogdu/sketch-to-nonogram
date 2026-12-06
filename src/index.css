@@ -1,0 +1,67 @@
+/* Light theme is a sketchbook page; dark theme is a chalkboard. */
+:root {
+  --paper: #f7f1e3;
+  --sheet: #fffdf7;
+  --ink: #2a2833;
+  --ink-soft: #6a6676;
+  --rule: rgba(42, 40, 51, 0.07);
+  --solver: #2d6cdf;
+  --marker: #ffe066;
+  --heart: #e0483a;
+  --problem: #c93a2b;
+  --warn: #b26a00;
+  --hover: #fff3bf;
+  --shadow: rgba(60, 45, 20, 0.14);
+
+  --hand: 'Caveat Variable', 'Bradley Hand', cursive;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  font: 17px/1.55 var(--sans);
+  color-scheme: light dark;
+  color: var(--ink-soft);
+  background-color: var(--paper);
+  /* Faint squared paper. */
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c2925;
+    --sheet: #23332d;
+    --ink: #f1ede2;
+    --ink-soft: #a9b5ac;
+    --rule: rgba(241, 237, 226, 0.045);
+    --solver: #8fc2ff;
+    --marker: rgba(255, 224, 102, 0.32);
+    --heart: #ff8f7e;
+    --problem: #ffa08f;
+    --warn: #ffc96b;
+    --hover: rgba(255, 224, 102, 0.14);
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--hand);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px dashed var(--solver);
+  outline-offset: 3px;
+}

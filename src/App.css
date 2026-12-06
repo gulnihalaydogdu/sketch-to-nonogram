@@ -1,0 +1,916 @@
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px 24px 72px;
+}
+
+.sketch-defs {
+  position: absolute;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  margin-bottom: 40px;
+}
+
+header > div {
+  flex: 1 1 340px;
+}
+
+h1 {
+  font-size: clamp(46px, 9vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.5px;
+}
+
+/* A highlighter stroke behind the word. */
+.marked {
+  padding: 0 6px;
+  margin: 0 -6px;
+  background: linear-gradient(
+    177deg,
+    transparent 52%,
+    var(--marker) 52% 90%,
+    transparent 90%
+  );
+}
+
+.tagline {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+.heart {
+  flex: none;
+  margin: 0;
+  rotate: 2.5deg;
+  text-align: center;
+}
+
+.heart-grid {
+  display: inline-grid;
+  grid-template-columns: auto repeat(5, 22px);
+  align-items: center;
+  filter: url(#sketchy);
+}
+
+.heart-clue {
+  padding-right: 7px;
+  font: 600 17px/22px var(--hand);
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.heart-clue.column {
+  align-self: end;
+  width: 22px;
+  padding: 0 0 3px;
+  text-align: center;
+}
+
+.heart-cell {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 1px solid var(--ink-soft);
+  margin: 0 -1px -1px 0;
+  color: var(--heart);
+}
+
+.heart figcaption {
+  max-width: 190px;
+  margin: 8px auto 0;
+  font: 500 18px/1.1 var(--hand);
+}
+
+/* ---------- The sheet of paper everything sits on ---------- */
+
+.sheet {
+  position: relative;
+  padding: 30px 32px 28px;
+  background: var(--sheet);
+  border-radius: 14px;
+  box-shadow: 6px 7px 0 var(--shadow);
+}
+
+/* Hand-drawn outlines go on a separate layer, so text on top stays crisp. */
+.sheet::before,
+.chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink);
+  border-radius: inherit;
+  filter: url(#sketchy);
+  pointer-events: none;
+}
+
+h2 {
+  font-size: 36px;
+  line-height: 1.05;
+}
+
+.how {
+  max-width: 36em;
+  margin-top: 6px;
+}
+
+/* ---------- Example chips and buttons ---------- */
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 30px;
+  font-size: 15px;
+}
+
+.chip {
+  position: relative;
+  padding: 3px 16px 5px;
+  font: 600 21px/1.25 var(--hand);
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 120ms,
+    translate 120ms;
+}
+
+.chip::before {
+  border-width: 1.5px;
+}
+
+.chip:hover:not(:disabled) {
+  background: var(--hover);
+  translate: 0 -1px;
+}
+
+.chip:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--marker);
+}
+
+.chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Clue and the line of cells ---------- */
+
+.puzzle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px 18px;
+}
+
+.clue-field {
+  display: flex;
+  flex-direction: column;
+  font: 500 18px/1 var(--hand);
+}
+
+.clue-field input {
+  width: 108px;
+  padding: 0 4px 2px;
+  font: 700 38px/1.1 var(--hand);
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-align: right;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--ink-soft);
+  border-radius: 0;
+}
+
+.clue-field input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--solver);
+}
+
+.clue-field input[aria-invalid='true'] {
+  color: var(--problem);
+  border-bottom-color: var(--problem);
+}
+
+.strip {
+  flex: 1 1 300px;
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(0, 46px));
+  filter: url(#sketchy);
+}
+
+.cell {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  padding: 0;
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-right-width: 0;
+  border-radius: 0;
+}
+
+.strip .cell:last-child {
+  border-right-width: 2px;
+}
+
+/* A heavier line every five cells, as on a printed puzzle. */
+.strip .cell:nth-child(5n + 1):not(:first-child) {
+  border-left-width: 4px;
+}
+
+button.cell {
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+button.cell:hover {
+  background: var(--hover);
+}
+
+.cell.given {
+  color: var(--ink);
+}
+
+.cell.deduced {
+  color: var(--solver);
+}
+
+.scribble,
+.cross {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.scribble path,
+.cross path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 380ms ease-out forwards;
+}
+
+.scribble path {
+  stroke-width: 5;
+}
+
+.cross path {
+  stroke-width: 2.6;
+  animation-duration: 160ms;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribble path,
+  .cross path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .chip {
+    transition: none;
+  }
+}
+
+/* ---------- The drawable grid ---------- */
+
+.sheet + .sheet {
+  margin-top: 36px;
+}
+
+.board {
+  display: inline-grid;
+  grid-template-columns: auto repeat(var(--size), var(--cell));
+  align-items: center;
+  max-width: 100%;
+  user-select: none;
+  touch-action: none;
+}
+
+.row-clue,
+.col-clue {
+  font: 600 calc(var(--cell) * 0.58) / 1 var(--hand);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.row-clue {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.35em;
+  padding-right: 12px;
+  letter-spacing: 0;
+}
+
+.col-clue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: end;
+  gap: 2px;
+  padding-bottom: 8px;
+}
+
+.board .cell {
+  width: var(--cell);
+  border-width: 1.5px;
+  margin: 0 -1.5px -1.5px 0;
+  filter: url(#sketchy);
+}
+
+/* Heavier lines every five cells, as on a printed puzzle. */
+.board .cell.thick-left {
+  border-left-width: 3.5px;
+}
+
+.board .cell.thick-top {
+  border-top-width: 3.5px;
+}
+
+.circle {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  color: var(--problem);
+  pointer-events: none;
+}
+
+.circle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 420ms ease-out forwards;
+}
+
+.circle.adjusted {
+  color: var(--solver);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 10px 20px;
+}
+
+.verdict .note {
+  flex: 1 1 320px;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.chip.action {
+  margin-top: 14px;
+  background: var(--marker);
+}
+
+.note.warn {
+  color: var(--warn);
+}
+
+.chip.small {
+  padding: 1px 12px 3px;
+  font-size: 18px;
+}
+
+.chip.big {
+  padding: 6px 24px 8px;
+  font-size: 26px;
+}
+
+.section-title {
+  margin: 64px 0 18px;
+  font-size: 30px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Start screen ---------- */
+
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 190px;
+  margin: 24px 0;
+  padding: 24px;
+  border: 2.5px dashed color-mix(in srgb, var(--ink-soft) 55%, transparent);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.dropzone:hover,
+.dropzone.dragging {
+  background: var(--hover);
+}
+
+.dropzone:focus-within {
+  outline: 2px dashed var(--solver);
+  outline-offset: 3px;
+}
+
+.dropzone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.dropzone img {
+  width: 150px;
+  height: 150px;
+  border-radius: 4px;
+  rotate: -2deg;
+  box-shadow: 4px 5px 0 var(--shadow);
+  outline: 6px solid var(--sheet);
+}
+
+.dropzone-text {
+  font: 600 26px/1.2 var(--hand);
+  color: var(--ink);
+}
+
+.start-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.size-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip.size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 14px 6px;
+  line-height: 1.05;
+  border-radius: 18px;
+}
+
+.chip.size small {
+  font: 500 15px/1 var(--sans);
+  color: var(--ink-soft);
+}
+
+.chip.size[aria-pressed='true'] small {
+  color: var(--ink);
+}
+
+.alt {
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+button.link {
+  padding: 0;
+  font: inherit;
+  color: var(--solver);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- Playing ---------- */
+
+.play-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.play-actions,
+.tool-switch {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 22px;
+}
+
+.tool-row .hint {
+  margin: 0;
+}
+
+.chip[aria-checked='true'] {
+  background: var(--marker);
+}
+
+.play .board {
+  display: grid;
+  width: fit-content;
+  margin-inline: auto;
+  overflow-x: auto;
+}
+
+/* A finished block's number is ticked off. Only blocks reached from an end count. */
+.clue-num.done {
+  color: var(--ink-soft);
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.play button.cell:disabled {
+  cursor: default;
+}
+
+.play-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.difficulty {
+  padding: 0 10px;
+  font: 600 20px/1.4 var(--hand);
+  border-radius: 999px;
+  rotate: -2deg;
+}
+
+.difficulty.easy {
+  color: var(--solver);
+  background: color-mix(in srgb, var(--solver) 14%, transparent);
+}
+
+.difficulty.medium {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+}
+
+.difficulty.hard {
+  color: var(--problem);
+  background: color-mix(in srgb, var(--problem) 14%, transparent);
+}
+
+.lives {
+  display: flex;
+  gap: 2px;
+}
+
+.heart-mark {
+  width: 30px;
+  height: 30px;
+  filter: url(#sketchy);
+}
+
+.heart-mark path {
+  fill: var(--problem);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  transition: fill 300ms;
+}
+
+.heart-mark.lost path {
+  fill: transparent;
+  stroke: var(--ink-soft);
+}
+
+.heart-mark .strike {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 300ms ease-out forwards;
+}
+
+.heart-mark.lost {
+  animation: wobble 500ms ease-in-out;
+}
+
+@keyframes wobble {
+  25% {
+    rotate: -10deg;
+  }
+  75% {
+    rotate: 8deg;
+  }
+}
+
+.hint-button[aria-pressed='true'] {
+  background: var(--marker);
+}
+
+/* A cell set right after a wrong move keeps a red trace of the slip. */
+.board .cell.wrong {
+  color: var(--problem);
+  background-color: color-mix(in srgb, var(--problem) 13%, var(--sheet));
+}
+
+.board .cell.hinted {
+  color: var(--solver);
+  background-color: color-mix(in srgb, var(--solver) 13%, var(--sheet));
+}
+
+/* A finished line no longer takes marks, so it sits still under the pointer. */
+.play:not(.solved) button.cell.fixed {
+  cursor: default;
+}
+
+.play:not(.solved) button.cell.fixed:not(.wrong):not(.hinted),
+.play:not(.solved) button.cell.fixed:not(.wrong):not(.hinted):hover {
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.play:not(.solved) button.cell.fixed.wrong:hover {
+  background-color: color-mix(in srgb, var(--problem) 13%, var(--sheet));
+}
+
+.play:not(.solved) button.cell.fixed.hinted:hover {
+  background-color: color-mix(in srgb, var(--solver) 13%, var(--sheet));
+}
+
+.board.hinting button.cell {
+  cursor: help;
+}
+
+.board.hinting button.cell.fixed {
+  cursor: default;
+}
+
+.board.hinting button.cell:hover {
+  background-color: var(--marker);
+}
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* The reveal: every cell washes into its photo colour, sweeping corner to corner. */
+.solved .board .cell {
+  background-color: var(--photo);
+  border-color: transparent;
+  transition:
+    background-color 500ms ease-out var(--delay),
+    border-color 400ms ease-out var(--delay);
+}
+
+.solved .board .cell .scribble,
+.solved .board .cell .cross {
+  opacity: 0;
+  transition: opacity 300ms var(--delay);
+}
+
+.solved .row-clue,
+.solved .col-clue {
+  opacity: 0;
+  transition: opacity 600ms;
+}
+
+.play .chip.action.big,
+.play .end-actions {
+  margin-top: 18px;
+}
+
+/* A wrong move bumps the whole sheet, then settles. */
+.play.shake {
+  animation: shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.play.shake::before {
+  animation: mistake-ink 420ms ease-out;
+}
+
+@keyframes shake {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  8% {
+    translate: -12px 1px;
+    rotate: -0.8deg;
+  }
+  22% {
+    translate: 10px -1px;
+    rotate: 0.7deg;
+  }
+  38% {
+    translate: -7px 1px;
+    rotate: -0.4deg;
+  }
+  54% {
+    translate: 4px 0;
+    rotate: 0.25deg;
+  }
+  72% {
+    translate: -2px 0;
+    rotate: -0.1deg;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+@keyframes mistake-ink {
+  0%,
+  100% {
+    border-color: var(--ink);
+  }
+  18%,
+  46% {
+    border-color: var(--problem);
+  }
+}
+
+.end-actions .chip.action.big {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solved .board .cell,
+  .solved .board .cell .scribble,
+  .solved .board .cell .cross {
+    transition: none;
+  }
+
+  .play.shake {
+    animation: mistake-flash 420ms ease-out;
+  }
+
+  .play.shake::before {
+    animation: none;
+    border-color: var(--problem);
+  }
+}
+
+@keyframes mistake-flash {
+  0%,
+  100% {
+    box-shadow: 6px 7px 0 var(--shadow);
+  }
+  35% {
+    box-shadow: 6px 7px 0 var(--problem);
+  }
+}
+
+@media (max-width: 560px) {
+  .board {
+    --cell: 24px !important;
+  }
+
+  .play .board {
+    --cell: 16px !important;
+  }
+}
+
+/* ---------- The solver's note under the line ---------- */
+
+.note {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  min-height: 2.3em;
+  margin: 14px 0 26px;
+  padding-left: 126px;
+  font: 600 25px/1.15 var(--hand);
+  color: var(--solver);
+}
+
+.note.problem {
+  color: var(--problem);
+}
+
+.note-arrow {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.note-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Length slider, eraser, legend ---------- */
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding-top: 20px;
+  border-top: 2px dashed color-mix(in srgb, var(--ink-soft) 35%, transparent);
+}
+
+.length-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.length-field strong {
+  display: inline-block;
+  min-width: 1.4em;
+  font: 700 26px/1 var(--hand);
+  color: var(--ink);
+  vertical-align: -2px;
+}
+
+.length-field input {
+  width: 180px;
+  accent-color: var(--solver);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend .cell {
+  width: 22px;
+  border-width: 1.5px;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+@media (max-width: 560px) {
+  .sheet {
+    padding: 24px 20px;
+  }
+
+  .note {
+    padding-left: 0;
+  }
+}
